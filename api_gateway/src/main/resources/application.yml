@@ -1,0 +1,53 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+
+        # Service 1 (MySQL)
+        - id: mysql-kendaraan
+          uri: http://localhost:8080
+          predicates:
+            - Path=/kendaraan/**
+
+        - id: mysql-pelanggan
+          uri: http://localhost:8080
+          predicates:
+            - Path=/pelanggan/**
+
+        - id: mysql-penyewaan
+          uri: http://localhost:8080
+          predicates:
+            - Path=/penyewaan/**
+
+        # Service 2 (MongoDB)
+        - id: mongodb-kendaraan
+          uri: http://localhost:8081
+          predicates:
+            - Path=/mongo/kendaraan/**
+
+        - id: mongodb-pelanggan
+          uri: http://localhost:8081
+          predicates:
+            - Path=/mongo/pelanggan/**
+
+        - id: mongodb-penyewaan
+          uri: http://localhost:8081
+          predicates:
+            - Path=/mongo/penyewaan/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8079/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway

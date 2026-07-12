@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rental-service2
+
+  mongodb:
+    uri: mongodb+srv://rentalkendaraan:672023059@cluster0.vv0rley.mongodb.net/?appName=Cluster0
+    database: dbrental
+    
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8079/eureka
